@@ -1,5 +1,57 @@
 <x-guest-layout>
-    <div class="min-h-screen w-full relative flex flex-col bg-slate-50 dark:bg-[#070B12] text-slate-900 dark:text-slate-100 transition-colors duration-200 overflow-x-hidden">
+    <style>
+        @keyframes shipCruise {
+            0%, 100% {
+                transform: translateX(0px) translateY(0px);
+            }
+            50% {
+                transform: translateX(4px) translateY(-1.5px);
+            }
+        }
+        @keyframes wakePulse {
+            0%, 100% {
+                opacity: 0.45;
+                transform: scaleX(0.95);
+            }
+            50% {
+                opacity: 0.85;
+                transform: scaleX(1.06);
+            }
+        }
+        .ship-idle {
+            animation: shipCruise 5s ease-in-out infinite;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+        }
+        .ship-departing {
+            animation: none !important;
+            transform: translateX(180px) scale(0.97);
+            opacity: 0.15;
+        }
+        .wake-idle {
+            animation: wakePulse 5s ease-in-out infinite;
+            transform-origin: 42px 55px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease-out;
+        }
+        .wake-departing {
+            animation: none !important;
+            transform: scaleX(2.3) translateX(-10px);
+            opacity: 0.95;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ship-idle,
+            .wake-idle {
+                animation: none !important;
+            }
+            .ship-departing,
+            .wake-departing {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+
+    <div x-data="{ submitting: false }" class="min-h-screen w-full relative flex flex-col bg-slate-50 dark:bg-[#070B12] text-slate-900 dark:text-slate-100 transition-colors duration-200 overflow-x-hidden">
         <!-- Bright Ocean-Blue Maritime Wave Header Background -->
         <div class="relative bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 dark:from-[#081529] dark:via-[#0B2242] dark:to-[#0A1628] text-white pb-28 pt-6 overflow-hidden">
             <!-- Subtle Glows -->
@@ -56,11 +108,14 @@
                 </div>
 
                 <!-- Custom Top-Down Container Ship Inline SVG -->
-                <div class="shrink-0">
-                    <svg class="w-56 h-24 sm:w-64 sm:h-28 drop-shadow-xl" viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div class="shrink-0 overflow-visible">
+                    <svg :class="submitting ? 'ship-departing' : 'ship-idle'" class="w-56 h-24 sm:w-64 sm:h-28 drop-shadow-xl overflow-visible" viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <!-- Wake ripples -->
-                        <path d="M8 55C18 46 28 46 38 55C28 64 18 64 8 55Z" fill="white" fill-opacity="0.22"/>
-                        <path d="M2 55C10 38 22 38 30 55C22 72 10 72 2 55Z" stroke="white" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 4"/>
+                        <g :class="submitting ? 'wake-departing' : 'wake-idle'">
+                            <path d="M8 55C18 46 28 46 38 55C28 64 18 64 8 55Z" fill="white" fill-opacity="0.28"/>
+                            <path d="M2 55C10 38 22 38 30 55C22 72 10 72 2 55Z" stroke="white" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path :class="submitting ? 'opacity-90' : 'opacity-0'" class="transition-opacity duration-300" d="M-36 55H22M-28 45L18 49M-28 65L18 61" stroke="white" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+                        </g>
                         <!-- Ship Hull (Top-Down) -->
                         <path d="M36 28H218C242 28 264 42 272 55C264 68 242 82 218 82H36C28 82 24 76 24 68V42C24 34 28 28 36 28Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
                         <!-- Deck -->
@@ -147,7 +202,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('login') }}" class="space-y-4 text-xs">
+                <form method="POST" action="{{ route('login') }}" @submit="submitting = true" class="space-y-4 text-xs">
                     @csrf
 
                     <div>

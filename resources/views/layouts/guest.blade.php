@@ -55,6 +55,8 @@
             }
         }
     </script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body class="bg-slate-50 dark:bg-[#070B12] font-sans text-slate-900 dark:text-slate-100 antialiased min-h-screen selection:bg-blue-600 selection:text-white flex flex-col transition-colors duration-200">
     <!-- Ambient Background Lighting -->
