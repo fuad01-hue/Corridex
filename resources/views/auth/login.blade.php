@@ -1,42 +1,73 @@
 <x-guest-layout>
     <style>
-        @keyframes shipCruise {
-            0%, 100% {
-                transform: translateX(0px) translateY(0px);
+        /* Smooth, realistic right-ward sailing animation directly inside inline <style> */
+        @keyframes shipSailingIdle {
+            0% {
+                transform: translate3d(0px, 0px, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate3d(8px, -2px, 0) rotate(0.4deg);
             }
             50% {
-                transform: translateX(4px) translateY(-1.5px);
+                transform: translate3d(18px, 0.5px, 0) rotate(0deg);
+            }
+            75% {
+                transform: translate3d(10px, -1.5px, 0) rotate(-0.3deg);
+            }
+            100% {
+                transform: translate3d(0px, 0px, 0) rotate(0deg);
             }
         }
-        @keyframes wakePulse {
+
+        @keyframes wakeFollowIdle {
             0%, 100% {
-                opacity: 0.45;
-                transform: scaleX(0.95);
+                opacity: 0.35;
+                transform: scaleX(0.92) translate3d(0px, 0px, 0);
             }
             50% {
                 opacity: 0.85;
-                transform: scaleX(1.06);
+                transform: scaleX(1.22) translate3d(5px, 0px, 0);
             }
         }
-        .ship-idle {
-            animation: shipCruise 5s ease-in-out infinite;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+
+        .ship-viewport-box {
+            position: relative;
+            max-width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.5rem;
         }
+
+        .ship-idle {
+            animation: shipSailingIdle 6.5s ease-in-out infinite;
+            will-change: transform;
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease-out;
+        }
+
+        /* Forward launch when the login form is submitted */
         .ship-departing {
             animation: none !important;
-            transform: translateX(180px) scale(0.97);
-            opacity: 0.15;
+            transform: translate3d(52px, -1px, 0) scale(1.02);
+            opacity: 0.9;
+            transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s ease-out;
         }
+
         .wake-idle {
-            animation: wakePulse 5s ease-in-out infinite;
-            transform-origin: 42px 55px;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease-out;
+            animation: wakeFollowIdle 6.5s ease-in-out infinite;
+            transform-origin: 30px 55px;
+            will-change: transform, opacity;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out;
         }
+
         .wake-departing {
             animation: none !important;
-            transform: scaleX(2.3) translateX(-10px);
+            transform: scaleX(1.9) translate3d(-14px, 0px, 0);
             opacity: 0.95;
+            transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s ease-out;
         }
+
         @media (prefers-reduced-motion: reduce) {
             .ship-idle,
             .wake-idle {
@@ -108,8 +139,8 @@
                 </div>
 
                 <!-- Custom Top-Down Container Ship Inline SVG -->
-                <div class="shrink-0 overflow-visible">
-                    <svg :class="submitting ? 'ship-departing' : 'ship-idle'" class="w-56 h-24 sm:w-64 sm:h-28 drop-shadow-xl overflow-visible" viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div class="ship-viewport-box shrink-0">
+                    <svg :class="submitting ? 'ship-departing' : 'ship-idle'" class="w-56 h-24 sm:w-64 sm:h-28 drop-shadow-xl" viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <!-- Wake ripples -->
                         <g :class="submitting ? 'wake-departing' : 'wake-idle'">
                             <path d="M8 55C18 46 28 46 38 55C28 64 18 64 8 55Z" fill="white" fill-opacity="0.28"/>
