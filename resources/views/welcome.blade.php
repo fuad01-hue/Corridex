@@ -98,11 +98,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="text-xs font-semibold px-3 py-2 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 transition">
-                            Sign In
-                        </a>
                         <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-sm shadow-sky-600/20 transition">
-                            <span>Open Demo</span>
+                            <span>Sign In</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     @endauth
@@ -179,75 +176,158 @@
 
                     <!-- Quick Sample Consignment Chips -->
                     <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-                        <span class="text-slate-500 dark:text-slate-400 font-semibold">Try sample:</span>
-                        <button type="button" @click="selectSample('TRC-2026-SEA-EU-001')" :class="selectedCode === 'TRC-2026-SEA-EU-001' ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400'" class="px-2.5 py-1 rounded-lg font-mono font-semibold border transition">
-                            TRC-2026-SEA-EU-001
+                        <span class="text-slate-400 dark:text-slate-500 font-medium tracking-wide flex items-center gap-1.5 text-[11px] uppercase">
+                            <svg class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                            Active Reference:
+                        </span>
+                        <button type="button" @click="selectSample('TRC-2026-SEA-EU-001')" :class="selectedCode === 'TRC-2026-SEA-EU-001' ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-700 shadow-xs' : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'" class="px-2.5 py-1 rounded-md font-mono text-[11px] border transition flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full" :class="selectedCode === 'TRC-2026-SEA-EU-001' ? 'bg-sky-500' : 'bg-slate-300 dark:bg-slate-600'"></span>
+                            <span>TRC-2026-SEA-EU-001</span>
+                            <span class="text-[9px] text-slate-400 font-sans uppercase">SEA-EU</span>
                         </button>
-                        <button type="button" @click="selectSample('TRC-2026-ASIA-NA-002')" :class="selectedCode === 'TRC-2026-ASIA-NA-002' ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400'" class="px-2.5 py-1 rounded-lg font-mono font-semibold border transition">
-                            TRC-2026-ASIA-NA-002
+                        <button type="button" @click="selectSample('TRC-2026-ASIA-NA-002')" :class="selectedCode === 'TRC-2026-ASIA-NA-002' ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-700 shadow-xs' : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'" class="px-2.5 py-1 rounded-md font-mono text-[11px] border transition flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full" :class="selectedCode === 'TRC-2026-ASIA-NA-002' ? 'bg-sky-500' : 'bg-slate-300 dark:bg-slate-600'"></span>
+                            <span>TRC-2026-ASIA-NA-002</span>
+                            <span class="text-[9px] text-slate-400 font-sans uppercase">ASIA-NA</span>
                         </button>
-                        <button type="button" @click="selectSample('TRC-2026-SEA-AU-003')" :class="selectedCode === 'TRC-2026-SEA-AU-003' ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400'" class="px-2.5 py-1 rounded-lg font-mono font-semibold border transition">
-                            TRC-2026-SEA-AU-003
+                        <button type="button" @click="selectSample('TRC-2026-SEA-AU-003')" :class="selectedCode === 'TRC-2026-SEA-AU-003' ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-700 shadow-xs' : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'" class="px-2.5 py-1 rounded-md font-mono text-[11px] border transition flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full" :class="selectedCode === 'TRC-2026-SEA-AU-003' ? 'bg-sky-500' : 'bg-slate-300 dark:bg-slate-600'"></span>
+                            <span>TRC-2026-SEA-AU-003</span>
+                            <span class="text-[9px] text-slate-400 font-sans uppercase">SEA-AU</span>
                         </button>
                     </div>
 
                     <!-- Live Tracking Result Panel -->
-                    <div class="mt-5 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 bg-slate-50/90 dark:bg-[#0B1120] space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full" :class="activeResult.isDelayed ? 'bg-amber-500' : 'bg-emerald-500'"></span>
-                                <span class="font-mono font-bold text-sm text-slate-900 dark:text-white" x-text="activeResult.number"></span>
-                                <span class="text-[11px] px-2 py-0.5 rounded-md font-bold uppercase" :class="activeResult.statusBadgeClass" x-text="activeResult.status"></span>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span class="font-semibold text-slate-700 dark:text-slate-200" x-text="activeResult.carrier"></span>
-                                <span class="text-slate-400">&bull;</span>
-                                <span class="font-mono font-bold" :class="activeResult.isSlaBreached ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'" x-text="activeResult.slaInfo"></span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                            <div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Origin Port</div>
-                                <div class="text-sm font-bold text-slate-900 dark:text-white" x-text="activeResult.origin"></div>
-                                <div class="text-xs text-slate-500" x-text="activeResult.originTerminal"></div>
-                            </div>
-
-                            <div class="text-center flex flex-col items-center justify-center">
-                                <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400" x-text="activeResult.transitMode"></div>
-                                <div class="w-full flex items-center gap-1.5 my-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-sky-500"></div>
-                                    <div class="h-0.5 flex-1 bg-gradient-to-r from-sky-500 via-blue-500 to-emerald-500"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                    <div class="mt-5 border border-slate-200/90 dark:border-slate-800 rounded-xl bg-slate-50/70 dark:bg-[#0B1120] overflow-hidden shadow-xs divide-y divide-slate-200 dark:divide-slate-800/80">
+                        <!-- Top Metadata Bar -->
+                        <div class="p-3.5 sm:p-4 bg-white dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="font-mono font-bold text-sm tracking-tight text-slate-900 dark:text-white" x-text="activeResult.number"></span>
+                                <span class="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase tracking-wider" :class="activeResult.statusBadgeClass" x-text="activeResult.status"></span>
+                                <div class="hidden sm:flex items-center gap-1.5 text-slate-400 dark:text-slate-500 text-[11px]">
+                                    <span>&bull;</span>
+                                    <svg class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                    <span class="font-medium text-slate-700 dark:text-slate-300" x-text="activeResult.carrier"></span>
                                 </div>
-                                <div class="text-[11px] font-semibold text-slate-700 dark:text-slate-300" x-text="activeResult.currentLocation"></div>
                             </div>
-
-                            <div class="sm:text-right">
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Destination Port</div>
-                                <div class="text-sm font-bold text-slate-900 dark:text-white" x-text="activeResult.destination"></div>
-                                <div class="text-xs text-slate-500" x-text="activeResult.destTerminal"></div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
-                            <div class="bg-white dark:bg-slate-900/70 rounded-lg p-2.5 border border-slate-200/80 dark:border-slate-800">
-                                <div class="text-[10px] font-bold uppercase text-slate-400">ETA &amp; Delay</div>
-                                <div class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5" x-html="activeResult.etaText"></div>
-                            </div>
-                            <div class="bg-white dark:bg-slate-900/70 rounded-lg p-2.5 border border-slate-200/80 dark:border-slate-800">
-                                <div class="text-[10px] font-bold uppercase text-slate-400">Cargo Manifest</div>
-                                <div class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5" x-text="activeResult.cargo"></div>
-                            </div>
-                            <div class="bg-white dark:bg-slate-900/70 rounded-lg p-2.5 border border-slate-200/80 dark:border-slate-800">
-                                <div class="text-[10px] font-bold uppercase text-slate-400">Hub Telemetry</div>
-                                <div class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5" x-text="activeResult.weather"></div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold border" :class="activeResult.isSlaBreached ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/60' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/60'">
+                                    <span class="w-1.5 h-1.5 rounded-full" :class="activeResult.isSlaBreached ? 'bg-rose-500' : 'bg-emerald-500'"></span>
+                                    <span x-text="activeResult.slaInfo"></span>
+                                </span>
+                                <div class="flex items-center gap-1 text-[10px] text-slate-400 dark:text-slate-500 font-mono pl-1 border-l border-slate-200 dark:border-slate-800">
+                                    <svg class="w-3 h-3 text-emerald-500 animate-pulse shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                                    <span class="hidden md:inline text-slate-400">Sync:</span>
+                                    <span class="text-slate-600 dark:text-slate-400" x-text="activeResult.lastSync || 'Just now (UTC)'"></span>
+                                </div>
                             </div>
                         </div>
 
+                        <!-- Corridor Progress & Waypoints -->
+                        <div class="p-4 sm:p-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                                <div class="sm:col-span-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">POL</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Origin Port</span>
+                                    </div>
+                                    <div class="text-sm font-bold text-slate-900 dark:text-white mt-1" x-text="activeResult.origin"></div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 truncate" x-text="activeResult.originTerminal"></div>
+                                </div>
+
+                                <div class="sm:col-span-4 flex flex-col items-center justify-center text-center px-1">
+                                    <div class="text-[10px] font-mono uppercase tracking-wider font-semibold text-sky-700 dark:text-sky-300" x-text="activeResult.transitMode"></div>
+                                    <div class="w-full flex items-center gap-1.5 my-2">
+                                        <div class="w-2.5 h-2.5 rounded-full ring-2 ring-sky-500/30 bg-sky-600 shrink-0"></div>
+                                        <div class="h-0.5 flex-1 bg-slate-200 dark:bg-slate-800 relative">
+                                            <div class="absolute inset-y-0 left-0 bg-sky-500 rounded-full" :style="'width: ' + (activeResult.status === 'DELIVERED' ? '100%' : '55%')"></div>
+                                        </div>
+                                        <div class="w-2 h-2 rounded-full border border-sky-400 dark:border-sky-500 bg-white dark:bg-slate-900 shrink-0"></div>
+                                        <div class="h-0.5 flex-1 bg-slate-200 dark:bg-slate-800 relative">
+                                            <div class="absolute inset-y-0 left-0 bg-sky-500 rounded-full" :style="'width: ' + (activeResult.status === 'DELIVERED' ? '100%' : '0%')"></div>
+                                        </div>
+                                        <div class="w-2.5 h-2.5 rounded-full shrink-0" :class="activeResult.status === 'DELIVERED' ? 'ring-2 ring-emerald-500/30 bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'"></div>
+                                    </div>
+                                    <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-[10px] font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 max-w-full">
+                                        <svg class="w-3 h-3 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        <span class="truncate" x-text="activeResult.currentLocation"></span>
+                                    </div>
+                                </div>
+
+                                <div class="sm:col-span-4 sm:text-right">
+                                    <div class="flex items-center sm:justify-end gap-1.5">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Destination Port</span>
+                                        <span class="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">POD</span>
+                                    </div>
+                                    <div class="text-sm font-bold text-slate-900 dark:text-white mt-1" x-text="activeResult.destination"></div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 truncate" x-text="activeResult.destTerminal"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Telemetry Cards -->
+                        <div class="p-3.5 sm:p-4 bg-white/70 dark:bg-slate-900/50">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-slate-400 mb-1.5">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">ETA &amp; Delay Status</span>
+                                        <svg class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </div>
+                                    <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs" x-html="activeResult.etaText"></div>
+                                    <div class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Deterministic SLA evaluation</div>
+                                </div>
+
+                                <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-slate-400 mb-1.5">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Cargo Manifest</span>
+                                        <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                    </div>
+                                    <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs truncate" x-text="activeResult.cargo"></div>
+                                    <div class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Standard ISO containerized unit</div>
+                                </div>
+
+                                <div class="bg-white dark:bg-slate-900 rounded-lg p-3 border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-slate-400 mb-1.5">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider">Hub Telemetry</span>
+                                        <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                                    </div>
+                                    <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs truncate" x-text="activeResult.weather"></div>
+                                    <div class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Live maritime station report</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exception Notice Banner -->
                         <template x-if="activeResult.exceptionNotice">
-                            <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-800 dark:text-amber-300 font-medium" x-text="activeResult.exceptionNotice"></div>
+                            <div class="p-3.5 bg-amber-50/90 dark:bg-amber-950/30 border-t border-amber-200/80 dark:border-amber-900/50">
+                                <div class="flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200">
+                                    <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                    <div class="flex-1">
+                                        <span class="font-bold">Active Hold / Exception:</span>
+                                        <span class="ml-1" x-text="activeResult.exceptionNotice"></span>
+                                    </div>
+                                </div>
+                            </div>
                         </template>
+
+                        <!-- Result Card Footer Link -->
+                        <div class="px-4 py-2.5 bg-slate-100/70 dark:bg-slate-900/80 flex items-center justify-between text-xs">
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Telemetry stream verified via Corridex API
+                            </span>
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition text-[11px] group">
+                                    <span>Inspect Full Corridor Telemetry</span>
+                                    <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </a>
+                            @else
+                                <a href="{{ route('login') }}" class="inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition text-[11px] group">
+                                    <span>Inspect Full Corridor Telemetry</span>
+                                    <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </a>
+                            @endauth
+                        </div>
                     </div>
                 </div>
             </div>
@@ -389,6 +469,7 @@
                 slaInfo: '12h SLA Limit (Breached: 48h delay)',
                 isSlaBreached: true,
                 isDelayed: true,
+                lastSync: '2 mins ago (AIS / Port Net)',
                 etaText: 'Live ETA: +48h beyond contract baseline',
                 cargo: 'Industrial Electronics & Power Inverters',
                 weather: 'Rotterdam: 14°C, Wind 18 km/h NW',
@@ -408,6 +489,7 @@
                 slaInfo: '18h SLA Limit (Breached: 20h delay)',
                 isSlaBreached: true,
                 isDelayed: true,
+                lastSync: '6 mins ago (Satellite Telemetry)',
                 etaText: 'Live ETA: +20h beyond baseline',
                 cargo: 'Semiconductor Wafers & EV Components',
                 weather: 'Los Angeles: 21°C, Wind 11 km/h SW',
@@ -427,6 +509,7 @@
                 slaInfo: '24h SLA Limit (On-Time Delivery)',
                 isSlaBreached: false,
                 isDelayed: false,
+                lastSync: 'Discharge confirmed (EDI-214)',
                 etaText: 'Delivered: On schedule',
                 cargo: 'Medical Diagnostic Scanners',
                 weather: 'Sydney: 22°C, Wind 14 km/h S',
@@ -469,6 +552,7 @@
                         slaInfo: 'Corridor Standard SLA (Active)',
                         isSlaBreached: false,
                         isDelayed: false,
+                        lastSync: 'Sync in progress (API)',
                         etaText: 'Schedule Active • In Transit',
                         cargo: 'General Containerized Consignment',
                         weather: 'Global Meteorological Data Synced',
