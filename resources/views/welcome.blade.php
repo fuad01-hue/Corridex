@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Corridex — Modern Multi-Corridor Maritime & Air Freight Visibility Portal.">
-    <title>CORRIDEX — Global Container & Freight Visibility Portal</title>
+    <title>CORRIDEX — Global Container &amp; Freight Visibility Portal</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -54,66 +54,67 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070B12] dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-sky-500 selection:text-white" x-data="corridexLanding()" x-init="init()">
 
-    <!-- Sticky Maritime Navigation Header -->
-    <header class="bg-white/95 dark:bg-[#0B111A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 sticky top-0 z-50 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex items-center gap-8">
-                    <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-                        <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/25 ring-1 ring-white/15 group-hover:scale-105 transition p-1.5">
-                            <img src="{{ asset('images/logo-white.png') }}" alt="CX Logo" class="w-full h-auto object-contain">
-                        </div>
-                        <div class="flex flex-col">
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-none">CORRIDEX</span>
-                                <span class="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">PORTAL</span>
-                            </div>
-                            <span class="text-[9px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Maritime &amp; Air Freight Visibility</span>
-                        </div>
+    <!-- Floating Bubble Navigation Header (Menyatu seperti kapsul saat di-scroll) -->
+    <header class="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 lg:px-8 pointer-events-none transition-all duration-300">
+        <div
+            :class="isScrolled
+                ? 'max-w-5xl rounded-full px-4 sm:px-6 h-16 bg-white/95 dark:bg-[#0B111A]/90 backdrop-blur-xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 border-slate-200/90 dark:border-slate-700/80'
+                : 'max-w-7xl rounded-2xl px-4 sm:px-6 h-16 bg-white/95 dark:bg-[#0B111A]/95 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-black/30 border-slate-200 dark:border-slate-800/80'"
+            class="mx-auto pointer-events-auto border flex items-center justify-between transition-all duration-300 ease-out"
+        >
+            <a href="{{ url('/') }}" class="flex items-center gap-3 group shrink-0">
+                <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/25 ring-1 ring-white/15 group-hover:scale-105 transition p-1.5">
+                    <img src="{{ asset('images/logo-white.png') }}" alt="CX Logo" class="w-full h-auto object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-none">CORRIDEX</span>
+                        <span class="text-[9px] font-mono font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">PORTAL</span>
+                    </div>
+                    <span class="text-[9px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Maritime &amp; Air Freight Visibility</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-1 text-xs font-semibold">
+                <a href="#public-tracking" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
+                    Track Container
+                </a>
+                <a href="#services-section" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
+                    Platform Services
+                </a>
+                <a href="#corridors-section" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
+                    Trade Corridors
+                </a>
+            </nav>
+
+            <div class="flex items-center space-x-3 shrink-0">
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/80 transition focus:outline-none" title="Toggle Light / Dark theme">
+                    <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="w-4 h-4 text-slate-600 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+
+                @auth
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-sm shadow-sky-600/20 transition">
+                        <span>Control Center</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
-
-                    <nav class="hidden md:flex items-center space-x-1 text-xs font-semibold">
-                        <a href="#public-tracking" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
-                            Track Container
-                        </a>
-                        <a href="#services-section" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
-                            Platform Services
-                        </a>
-                        <a href="#corridors-section" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
-                            Trade Corridors
-                        </a>
-                    </nav>
-                </div>
-
-                <div class="flex items-center space-x-3">
-                    <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/80 transition focus:outline-none" title="Toggle Light / Dark theme">
-                        <svg class="w-4 h-4 text-amber-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                        </svg>
-                        <svg class="w-4 h-4 text-slate-600 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                        </svg>
-                    </button>
-
-                    @auth
-                        <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-sm shadow-sky-600/20 transition">
-                            <span>Control Center</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                        </a>
-                    @else
-                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-sm shadow-sky-600/20 transition">
-                            <span>Sign In</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                        </a>
-                    @endauth
-                </div>
+                @else
+                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-sm shadow-sky-600/20 transition">
+                        <span>Sign In</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                @endauth
             </div>
         </div>
     </header>
 
     <main class="flex-1">
-        <!-- ShipsGo-Inspired Ocean Hero & Centered Tracking Search -->
-        <section id="public-tracking" class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-slate-50 dark:from-[#0A1628] dark:via-[#08101E] dark:to-[#070B12] border-b border-slate-200/80 dark:border-slate-800/80 pt-12 pb-16">
+        <!-- Ocean Hero & Centered Tracking Search -->
+        <section id="public-tracking" class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-slate-50 dark:from-[#0A1628] dark:via-[#08101E] dark:to-[#070B12] border-b border-slate-200/80 dark:border-slate-800/80 pt-24 pb-16">
             <!-- Subtle Background Illustrations (Port Crane & Container Stack SVGs) -->
             <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-25 dark:opacity-15">
                 <!-- Left Port Gantry Crane SVG -->
@@ -184,8 +185,6 @@
 
                     <!-- Muncul hanya setelah Track Shipment ditekan -->
                     <div x-show="hasSearched && activeResult" x-transition>
-
-                        <!-- Live Tracking Result Panel -->
                         <div class="mt-5 border border-slate-200/90 dark:border-slate-800 rounded-xl bg-slate-50/70 dark:bg-[#0B1120] overflow-hidden shadow-xs divide-y divide-slate-200 dark:divide-slate-800/80">
                             <!-- Top Metadata Bar -->
                             <div class="p-3.5 sm:p-4 bg-white dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -391,7 +390,7 @@
             <div class="rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="space-y-1.5">
                     <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Active Trade Corridors</span>
-                    <h3 class="text-xl font-black text-slate-900 dark:text-white">SEA–EU • ASIA–NA • SEA–AU</h3>
+                    <h3 class="text-xl font-black text-slate-900 dark:text-white">SEA–EU &bull; ASIA–NA &bull; SEA–AU</h3>
                     <p class="text-xs text-slate-600 dark:text-slate-400 max-w-xl">
                         Connecting major maritime hubs in Indonesia, Singapore, Europe, North America, and Oceania.
                     </p>
@@ -451,8 +450,8 @@
             }
 
             return {
+                isScrolled: false,
                 searchQuery: '',
-                selectedCode: '',
                 activeResult: null,
                 hasSearched: false,
                 isLoading: false,
@@ -463,12 +462,11 @@
                 mapLayerGroup: null,
 
                 init() {
-                    // Muncul setelah Track Shipment ditekan
-                },
-
-                async selectSample(code) {
-                    this.searchQuery = code;
-                    await this.searchShipment();
+                    const handleScroll = () => {
+                        this.isScrolled = window.scrollY > 24;
+                    };
+                    handleScroll();
+                    window.addEventListener('scroll', handleScroll, { passive: true });
                 },
 
                 async searchShipment() {
@@ -502,7 +500,6 @@
                             return;
                         }
 
-                        this.selectedCode = d.number;
                         this.searchQuery = d.number;
                         this.activeResult = formatShipment(d);
                         this.hasSearched = true;
