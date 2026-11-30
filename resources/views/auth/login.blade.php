@@ -1,81 +1,101 @@
 <x-guest-layout>
     <style>
-        /* Smooth, realistic right-ward sailing animation directly inside inline <style> */
-        @keyframes shipSailingIdle {
-            0% {
-                transform: translate3d(0px, 0px, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate3d(8px, -2px, 0) rotate(0.4deg);
+        @keyframes vesselSway {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0) rotate(-0.8deg);
             }
             50% {
-                transform: translate3d(18px, 0.5px, 0) rotate(0deg);
+                transform: translate3d(8px, -4px, 0) rotate(0.9deg);
             }
-            75% {
-                transform: translate3d(10px, -1.5px, 0) rotate(-0.3deg);
+        }
+
+        @keyframes vesselDepart {
+            0% {
+                transform: translate3d(8px, -2px, 0) scale(1);
+                opacity: 1;
             }
             100% {
-                transform: translate3d(0px, 0px, 0) rotate(0deg);
+                transform: translate3d(64px, -2px, 0) scale(1.03);
+                opacity: 0.92;
             }
         }
 
-        @keyframes wakeFollowIdle {
-            0%, 100% {
-                opacity: 0.35;
-                transform: scaleX(0.92) translate3d(0px, 0px, 0);
+        @keyframes wakeRipple {
+            0% {
+                transform: translate3d(0px, 0px, 0) scaleX(0.9);
+                opacity: 0.75;
             }
-            50% {
+            100% {
+                transform: translate3d(-16px, 0px, 0) scaleX(1.2);
+                opacity: 0.15;
+            }
+        }
+
+        @keyframes waveScroll {
+            0% {
+                transform: translate3d(0px, 0px, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0px, 0);
+            }
+        }
+
+        @keyframes radarPulse {
+            0% {
+                transform: scale(0.9);
                 opacity: 0.85;
-                transform: scaleX(1.22) translate3d(5px, 0px, 0);
+            }
+            100% {
+                transform: scale(2.3);
+                opacity: 0;
             }
         }
 
-        .ship-viewport-box {
-            position: relative;
-            max-width: 100%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.25rem 0.5rem;
-        }
-
-        .ship-idle {
-            animation: shipSailingIdle 6.5s ease-in-out infinite;
+        .vessel-idle {
+            animation: vesselSway 5.4s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center bottom;
             will-change: transform;
-            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease-out;
         }
 
-        /* Forward launch when the login form is submitted */
-        .ship-departing {
-            animation: none !important;
-            transform: translate3d(52px, -1px, 0) scale(1.02);
-            opacity: 0.9;
-            transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s ease-out;
+        .vessel-departing {
+            animation: vesselDepart 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            will-change: transform, opacity;
         }
 
         .wake-idle {
-            animation: wakeFollowIdle 6.5s ease-in-out infinite;
-            transform-origin: 30px 55px;
+            animation: wakeRipple 2.4s ease-out infinite;
+            transform-box: fill-box;
+            transform-origin: right center;
             will-change: transform, opacity;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out;
         }
 
         .wake-departing {
-            animation: none !important;
-            transform: scaleX(1.9) translate3d(-14px, 0px, 0);
+            transform: scaleX(1.85) translate3d(-12px, 0px, 0);
             opacity: 0.95;
-            transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s ease-out;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+
+        .wave-flow {
+            animation: waveScroll 9s linear infinite;
+            will-change: transform;
+        }
+
+        .radar-ping {
+            animation: radarPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+            transform-box: fill-box;
+            transform-origin: center;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .ship-idle,
-            .wake-idle {
+            .vessel-idle,
+            .vessel-departing,
+            .wake-idle,
+            .wave-flow,
+            .radar-ping {
                 animation: none !important;
-            }
-            .ship-departing,
-            .wake-departing {
-                transition: none !important;
                 transform: none !important;
                 opacity: 1 !important;
             }
@@ -85,9 +105,12 @@
     <div x-data="{ submitting: false }" class="min-h-screen w-full relative flex flex-col bg-slate-50 dark:bg-[#070B12] text-slate-900 dark:text-slate-100 transition-colors duration-200 overflow-x-hidden">
         <!-- Bright Ocean-Blue Maritime Wave Header Background -->
         <div class="relative bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 dark:from-[#081529] dark:via-[#0B2242] dark:to-[#0A1628] text-white pb-28 pt-6 overflow-hidden">
-            <!-- Subtle Glows -->
+            <!-- Subtle Glows & Grid -->
             <div class="absolute -top-24 -left-24 w-80 h-80 bg-cyan-300/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute top-10 right-0 w-96 h-96 bg-sky-300/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="pointer-events-none absolute inset-0 opacity-15"
+                 style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0); background-size: 26px 26px;">
+            </div>
 
             <!-- Top Navigation Bar -->
             <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -123,9 +146,9 @@
                 </div>
             </div>
 
-            <!-- Hero Header + Top-Down Container Ship Inline SVG Illustration -->
-            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="text-center md:text-left space-y-2 max-w-lg">
+            <!-- Hero Header + Realistic Container Vessel & Wave Animation -->
+            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="text-center lg:text-left space-y-2 max-w-xl">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 text-sky-50 border border-white/25 backdrop-blur-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
                         <span>Maritime Command &amp; Telemetry</span>
@@ -138,41 +161,74 @@
                     </p>
                 </div>
 
-                <!-- Custom Top-Down Container Ship Inline SVG -->
-                <div class="ship-viewport-box shrink-0">
-                    <svg :class="submitting ? 'ship-departing' : 'ship-idle'" class="w-56 h-24 sm:w-64 sm:h-28 drop-shadow-xl" viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Wake ripples -->
-                        <g :class="submitting ? 'wake-departing' : 'wake-idle'">
-                            <path d="M8 55C18 46 28 46 38 55C28 64 18 64 8 55Z" fill="white" fill-opacity="0.28"/>
-                            <path d="M2 55C10 38 22 38 30 55C22 72 10 72 2 55Z" stroke="white" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="4 4"/>
-                            <path :class="submitting ? 'opacity-90' : 'opacity-0'" class="transition-opacity duration-300" d="M-36 55H22M-28 45L18 49M-28 65L18 61" stroke="white" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <!-- Realistic Container Vessel Card -->
+                <div class="w-full max-w-sm rounded-2xl bg-slate-950/35 backdrop-blur-md border border-white/15 p-3.5 shadow-2xl shrink-0 overflow-hidden">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-sky-100/85 mb-1.5">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            AIS LIVE - IDJKT to NLRTM
+                        </span>
+                        <span class="px-2 py-0.5 rounded bg-white/10 text-cyan-200">21.4 KTS</span>
+                    </div>
+
+                    <svg class="w-full h-28 drop-shadow-xl overflow-visible" viewBox="0 0 360 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="hullDarkGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1e293b" />
+                                <stop offset="100%" stop-color="#0f172a" />
+                            </linearGradient>
+                            <linearGradient id="seaSurfaceGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.7" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Radar Waypoint Indicator -->
+                        <circle cx="312" cy="24" r="4" fill="#34d399" />
+                        <circle cx="312" cy="24" r="8" stroke="#34d399" stroke-opacity="0.6" class="radar-ping" />
+                        <text x="322" y="27" fill="rgba(224,242,254,0.85)" font-size="8.5" font-family="monospace">SLA OK</text>
+
+                        <!-- Container Vessel Group -->
+                        <g :class="submitting ? 'vessel-departing' : 'vessel-idle'">
+                            <!-- Wake Ripples Behind Stern -->
+                            <g :class="submitting ? 'wake-departing' : 'wake-idle'">
+                                <path d="M46 92 Q26 88 10 91" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" />
+                                <path d="M52 98 Q28 95 6 99" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" />
+                            </g>
+
+                            <!-- Lower Container Tier -->
+                            <rect x="64" y="64" width="28" height="13" rx="2" fill="#10b981" />
+                            <rect x="96" y="64" width="28" height="13" rx="2" fill="#f59e0b" />
+                            <rect x="128" y="64" width="28" height="13" rx="2" fill="#0ea5e9" />
+                            <rect x="160" y="64" width="28" height="13" rx="2" fill="#6366f1" />
+                            <rect x="192" y="64" width="28" height="13" rx="2" fill="#ef4444" />
+
+                            <!-- Upper Container Tier -->
+                            <rect x="72" y="49" width="28" height="13" rx="2" fill="#38bdf8" />
+                            <rect x="104" y="49" width="28" height="13" rx="2" fill="#f97316" />
+                            <rect x="136" y="49" width="28" height="13" rx="2" fill="#14b8a6" />
+                            <rect x="168" y="49" width="28" height="13" rx="2" fill="#a855f7" />
+
+                            <!-- Superstructure / Bridge -->
+                            <rect x="234" y="42" width="32" height="35" rx="2.5" fill="#f8fafc" />
+                            <rect x="239" y="47" width="22" height="7" rx="1.5" fill="#0f172a" />
+                            <rect x="244" y="33" width="12" height="9" rx="1.5" fill="#e2e8f0" />
+                            <line x1="250" y1="23" x2="250" y2="33" stroke="#e2e8f0" stroke-width="1.8" />
+                            <circle cx="250" cy="21" r="2.2" fill="#38bdf8" />
+
+                            <!-- Hull & Red Waterline -->
+                            <path d="M44 77 H306 L284 100 H60 L44 77 Z" fill="url(#hullDarkGrad)" stroke="#94a3b8" stroke-opacity="0.45" />
+                            <path d="M56 94 H289 L284 100 H60 L56 94 Z" fill="#ef4444" />
+                            <circle cx="262" cy="86" r="2" fill="#7dd3fc" />
+                            <circle cx="271" cy="86" r="2" fill="#7dd3fc" />
+                            <circle cx="280" cy="86" r="2" fill="#7dd3fc" />
                         </g>
-                        <!-- Ship Hull (Top-Down) -->
-                        <path d="M36 28H218C242 28 264 42 272 55C264 68 242 82 218 82H36C28 82 24 76 24 68V42C24 34 28 28 36 28Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-                        <!-- Deck -->
-                        <path d="M42 33H214C234 33 252 44 259 55C252 66 234 77 214 77H42V33Z" fill="#1E293B"/>
-                        <!-- Bridge / Superstructure -->
-                        <rect x="48" y="38" width="22" height="34" rx="3" fill="#F8FAFC"/>
-                        <rect x="53" y="43" width="12" height="24" rx="1.5" fill="#0284C7"/>
-                        <!-- Colorful Container Stacks (Top-Down) -->
-                        <rect x="78" y="37" width="26" height="10" rx="1.5" fill="#0EA5E9"/>
-                        <rect x="78" y="50" width="26" height="10" rx="1.5" fill="#F59E0B"/>
-                        <rect x="78" y="63" width="26" height="10" rx="1.5" fill="#10B981"/>
 
-                        <rect x="108" y="37" width="26" height="10" rx="1.5" fill="#EF4444"/>
-                        <rect x="108" y="50" width="26" height="10" rx="1.5" fill="#38BDF8"/>
-                        <rect x="108" y="63" width="26" height="10" rx="1.5" fill="#6366F1"/>
-
-                        <rect x="138" y="37" width="26" height="10" rx="1.5" fill="#10B981"/>
-                        <rect x="138" y="50" width="26" height="10" rx="1.5" fill="#0EA5E9"/>
-                        <rect x="138" y="63" width="26" height="10" rx="1.5" fill="#F59E0B"/>
-
-                        <rect x="168" y="37" width="26" height="10" rx="1.5" fill="#6366F1"/>
-                        <rect x="168" y="50" width="26" height="10" rx="1.5" fill="#EF4444"/>
-                        <rect x="168" y="63" width="26" height="10" rx="1.5" fill="#38BDF8"/>
-
-                        <rect x="198" y="42" width="22" height="11" rx="1.5" fill="#F59E0B"/>
-                        <rect x="198" y="57" width="22" height="11" rx="1.5" fill="#10B981"/>
+                        <!-- Scrolling Ocean Waves -->
+                        <g class="wave-flow">
+                            <path d="M0 104 Q22 98 44 104 T88 104 T132 104 T176 104 T220 104 T264 104 T308 104 T352 104 T396 104 T440 104 T484 104 T528 104 T572 104 T616 104 T660 104 T720 104 V135 H0 Z" fill="url(#seaSurfaceGrad)" />
+                            <path d="M0 108 Q22 103 44 108 T88 108 T132 108 T176 108 T220 108 T264 108 T308 108 T352 108 T396 108 T440 108 T484 108 T528 108 T572 108 T616 108 T660 108 T720 108" stroke="#e0f2fe" stroke-opacity="0.55" stroke-width="1.8" />
+                        </g>
                     </svg>
                 </div>
             </div>
@@ -186,35 +242,9 @@
         <!-- Centered Clean Login Card -->
         <div class="relative z-20 -mt-16 flex-1 flex flex-col items-center px-4 pb-12">
             <div class="w-full max-w-md bg-white dark:bg-[#0B111A] rounded-2xl shadow-2xl shadow-slate-900/10 dark:shadow-black/50 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
-                <div class="mb-5">
+                <div class="mb-6">
                     <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Account Sign In</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Choose a demo role or enter your credentials below.</p>
-                </div>
-
-                <!-- Quick Demo Fill (Operator / Admin / Customer) -->
-                <div class="mb-5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                            <svg class="w-3 h-3 text-amber-500 dark:text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
-                            <span>Quick Demo Fill</span>
-                        </span>
-                        <span class="text-[10px] text-slate-500 font-mono">Password: password</span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" onclick="fillCreds('operator@cargotrace.test', 'password', this)" class="role-btn p-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-sky-950/60 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/50 text-left transition ring-1 ring-sky-500/50 focus:outline-none">
-                            <span class="block text-[11px] font-bold text-sky-600 dark:text-sky-300">Operator</span>
-                            <span class="block text-[9px] text-slate-500 truncate">operator@cargotrace.test</span>
-                        </button>
-                        <button type="button" onclick="fillCreds('admin@cargotrace.test', 'password', this)" class="role-btn p-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-purple-50 dark:hover:bg-purple-950/60 border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500/50 text-left transition focus:outline-none">
-                            <span class="block text-[11px] font-bold text-purple-600 dark:text-purple-300">Admin</span>
-                            <span class="block text-[9px] text-slate-500 truncate">admin@cargotrace.test</span>
-                        </button>
-                        <button type="button" onclick="fillCreds('customer@cargotrace.test', 'password', this)" class="role-btn p-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500/50 text-left transition focus:outline-none">
-                            <span class="block text-[11px] font-bold text-emerald-600 dark:text-emerald-300">Customer</span>
-                            <span class="block text-[9px] text-slate-500 truncate">customer@cargotrace.test</span>
-                        </button>
-                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enter your credentials to access the control center.</p>
                 </div>
 
                 @if(session('status'))
@@ -246,7 +276,8 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
                                 </svg>
                             </div>
-                            <input id="email" type="email" name="email" value="{{ old('email', 'operator@cargotrace.test') }}" required autofocus autocomplete="username"
+                            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                                   placeholder="name@company.com"
                                    class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 focus:outline-none transition">
                         </div>
                     </div>
@@ -268,7 +299,8 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                                 </svg>
                             </div>
-                            <input id="password" type="password" name="password" value="password" required autocomplete="current-password"
+                            <input id="password" type="password" name="password" required autocomplete="current-password"
+                                   placeholder="Enter your password"
                                    class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 focus:outline-none transition">
                             <button type="button" onclick="togglePasswordVisibility()" aria-label="Toggle password view" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">
                                 <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -281,7 +313,7 @@
 
                     <div class="flex items-center justify-between pt-1">
                         <label for="remember_me" class="inline-flex items-center gap-2 cursor-pointer">
-                            <input id="remember_me" type="checkbox" name="remember" checked class="rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sky-600 focus:ring-sky-500">
+                            <input id="remember_me" type="checkbox" name="remember" class="rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sky-600 focus:ring-sky-500">
                             <span class="text-xs text-slate-600 dark:text-slate-400">Remember this device</span>
                         </label>
                     </div>
@@ -296,45 +328,24 @@
                     </div>
                 </form>
 
-                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-center">
-                    <a href="{{ url('/#public-tracking') }}" class="text-xs text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition inline-flex items-center gap-1">
-                        <span>Need to track a container without signing in?</span>
-                        <span class="font-semibold text-sky-600 dark:text-sky-400">Track Shipment &rarr;</span>
-                    </a>
+                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-center space-y-2">
+                    @if (Route::has('register'))
+                        <div class="text-xs text-slate-600 dark:text-slate-400">
+                            <span>Don't have an account yet?</span>
+                            <a href="{{ route('register') }}" class="font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition ml-1">
+                                Create Account &rarr;
+                            </a>
+                        </div>
+                    @endif
+
+                    <div>
+                        <a href="{{ url('/#public-tracking') }}" class="text-xs text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition inline-flex items-center gap-1">
+                            <span>Need to track a container without signing in?</span>
+                            <span class="font-semibold text-sky-600 dark:text-sky-400">Track Shipment &rarr;</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
-
-            <p class="mt-6 text-[11px] text-slate-500 dark:text-slate-400 text-center">
-                &copy; {{ date('Y') }} Corridex &bull; Multi-Corridor Freight Visibility Engine
-            </p>
-        </div>
-    </div>
-
     <script>
-    function fillCreds(email, password, btn) {
-        const emailInput = document.getElementById('email');
-        const passInput = document.getElementById('password');
-
-        emailInput.value = email;
-        passInput.value = password;
-
-        document.querySelectorAll('.role-btn').forEach(b => {
-            b.classList.remove('ring-1', 'ring-sky-500/50', 'ring-blue-500/50', 'ring-purple-500/50', 'ring-emerald-500/50');
-        });
-
-        if (btn) {
-            btn.classList.add('ring-1', 'ring-sky-500/50');
-        }
-
-        emailInput.classList.add('ring-2', 'ring-sky-400');
-        passInput.classList.add('ring-2', 'ring-sky-400');
-
-        setTimeout(() => {
-            emailInput.classList.remove('ring-2', 'ring-sky-400');
-            passInput.classList.remove('ring-2', 'ring-sky-400');
-        }, 400);
-    }
-
     function togglePasswordVisibility() {
         const passInput = document.getElementById('password');
         const eyeIcon = document.getElementById('eye-icon');
